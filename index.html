@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Cadastros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #2980b9;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+        }
+        li {
+            background-color: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Itens Cadastrados</h1>
+        <nav>
+            <a href="cadastro.html">Ir para Cadastro</a>
+        </nav>
+        <hr>
+        
+        <ul id="lista-itens"></ul>
+    </div>
+
+    <script>
+        async function carregarItens() {
+            try {
+                const resposta = await fetch('http://localhost:3000/api/itens');
+                const itens = await resposta.json();
+                
+                const lista = document.getElementById('lista-itens');
+                lista.innerHTML = ''; 
+
+                itens.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = `[${item.tipo}] ${item.nome} - ${item.descricao}`;
+                    lista.appendChild(li);
+                });
+            } catch (erro) {
+                console.error('Erro ao carregar itens:', erro);
+                const lista = document.getElementById('lista-itens');
+                lista.innerHTML = '<li>Erro ao carregar os dados. Verifique se o backend está rodando.</li>';
+            }
+        }
+
+        carregarItens();
+    </script>
+</body>
+</html>
